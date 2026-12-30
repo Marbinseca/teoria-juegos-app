@@ -1,0 +1,29 @@
+\section{Teorema Minimax}
+
+\subsection{Juegos de suma cero}
+
+Un juego es de suma cero si $u_1(s) + u_2(s) = 0$ para todo perfil $s$.
+
+\subsection{Valor del juego}
+
+El valor minimax del juego con matriz de pagos $A$ para el jugador 1 es:
+
+\[
+  v = \max_{p \in \Delta(S_1)} \min_{q \in \Delta(S_2)} p^T A q
+    = \min_{q \in \Delta(S_2)} \max_{p \in \Delta(S_1)} p^T A q.
+\]
+
+\subsection{Teorema minimax}
+
+\begin{theorem}[von Neumann, 1928]
+Todo juego finito de suma cero tiene un valor minimax y una estrategia
+óptima para cada jugador.
+\end{theorem}
+
+\subsection{Cálculo para juegos 2x2}
+
+Para $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$:
+
+\[
+  v = \frac{ad - bc}{a + d - b - c}.
+\]

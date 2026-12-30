@@ -1,0 +1,27 @@
+\section{Conceptos Básicos}
+
+\subsection{Juego en forma normal}
+
+Un juego en forma normal está definido por una tupla
+$\Gamma = (N, \{S_i\}_{i \in N}, \{u_i\}_{i \in N})$, donde:
+\begin{itemize}
+  \item $N = \{1, \dots, n\}$ es el conjunto de jugadores.
+  \item $S_i$ es el conjunto de estrategias del jugador $i$.
+  \item $u_i : \prod_{j \in N} S_j \to \mathbb{R}$ es la función de pagos.
+\end{itemize}
+
+\subsection{Estrategias mixtas}
+
+Una estrategia mixta para el jugador $i$ es una distribución de probabilidad
+$\sigma_i \in \Delta(S_i)$. El pago esperado de un perfil $\sigma$ es:
+\[
+  u_i(\sigma) = \sum_{s \in S} \left( \prod_{j \in N} \sigma_j(s_j) \right) u_i(s).
+\]
+
+\subsection{Dominancia}
+
+Una estrategia $s_i$ \textbf{domina estrictamente} a $s_i'$ si para todo
+$s_{-i} \in S_{-i}$:
+\[
+  u_i(s_i, s_{-i}) > u_i(s_i', s_{-i}).
+\]

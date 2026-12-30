@@ -1,0 +1,25 @@
+\section{Proceso de Moran}
+
+\subsection{Definición}
+
+El proceso de Moran modela una población finita de tamaño $N$ donde en
+cada paso un individuo es elegido para reproducirse (con probabilidad
+proporcional a su fitness) y otro para morir (uniformemente).
+
+\subsection{Probabilidad de fijación}
+
+Para una población con dos tipos y ventaja relativa $r$, la probabilidad
+de que un mutante se fije es:
+
+\[
+  \rho = \frac{1 - r^{-1}}{1 - r^{-N}}.
+\]
+
+\subsection{Límite débil}
+
+Cuando la selección es débil ($r \to 1$), $\rho \to 1/N$, lo que
+coincide con la neutralidad.
+
+\subsection{Relación con ESS}
+
+El proceso de Moran converge a la ESS con probabilidad 1 cuando $N \to \infty$.

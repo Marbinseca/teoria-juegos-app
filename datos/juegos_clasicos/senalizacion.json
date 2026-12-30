@@ -1,0 +1,17 @@
+{
+  "id": "senalizacion",
+  "nombre": "Juego de Señalización (Spence)",
+  "descripcion": "Un trabajador con tipo privado (alto/bajo) elige educación o no. El empleador observa la educación y decide contratar o no.",
+  "tipo": "estatico",
+  "tags": ["senalizacion", "informacion_asimetrica", "clasico"],
+  "jugadores": ["Trabajador", "Empleador"],
+  "estrategias": {
+    "Trabajador": ["educacion", "sin_educacion"],
+    "Empleador": ["contratar", "no_contratar"]
+  },
+  "pagos": [
+    [[10, 5], [2, 0]],
+    [[1, -3], [-2, 0]]
+  ],
+  "resultado_esperado": "PBE separador: el tipo alto envía educación; el receptor contrata."
+}

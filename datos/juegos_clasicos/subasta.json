@@ -1,0 +1,18 @@
+{
+  "id": "subasta",
+  "nombre": "Subasta de Primer Precio (2 postores)",
+  "descripcion": "Dos postores con valores privados compiten por un bien. El ganador paga su propia oferta.",
+  "tipo": "estatico",
+  "tags": ["subastas", "informacion_asimetrica", "clasico"],
+  "jugadores": ["Postor 1", "Postor 2"],
+  "estrategias": {
+    "Postor 1": ["oferta_baja", "oferta_media", "oferta_alta"],
+    "Postor 2": ["oferta_baja", "oferta_media", "oferta_alta"]
+  },
+  "pagos": [
+    [[5, 0], [0, 0], [0, 0]],
+    [[10, 0], [3, 0], [0, 0]],
+    [[10, 0], [10, 0], [1, 0]]
+  ],
+  "resultado_esperado": "Equilibrio bayesiano simétrico: b(v) = v/2 para valores uniformes en [0,1]."
+}

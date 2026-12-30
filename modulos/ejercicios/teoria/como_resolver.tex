@@ -1,0 +1,26 @@
+\section{Cómo resolver ejercicios}
+
+\subsection{Tipos de respuesta}
+
+Los ejercicios aceptan distintos tipos de respuesta:
+\begin{itemize}
+  \item \textbf{Numérica}: un número (ej. $\delta$ crítico = 0.5).
+  \item \textbf{Booleana}: sí o no.
+  \item \textbf{Estructural}: un perfil de estrategias (ej. (D, D)).
+  \item \textbf{Conjunto}: una lista de valores sin orden.
+\end{itemize}
+
+\subsection{Verificación automática}
+
+Al enviar una respuesta, el motor:
+\begin{enumerate}
+  \item Construye el juego asociado al ejercicio.
+  \item Calcula la solución dinámicamente.
+  \item Compara tu respuesta con la solución (con tolerancia numérica).
+  \item Genera feedback semántico explicando el resultado.
+\end{enumerate}
+
+\subsection{Feedback}
+
+El feedback no solo indica si es correcto o incorrecto: explica el porqué
+y sugiere pistas cuando es necesario.

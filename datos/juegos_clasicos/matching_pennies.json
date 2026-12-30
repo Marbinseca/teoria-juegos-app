@@ -1,0 +1,17 @@
+{
+  "id": "matching_pennies",
+  "nombre": "Matching Pennies",
+  "descripcion": "Juego de suma cero donde los jugadores eligen Cara o Cruz.",
+  "tipo": "estatico",
+  "tags": ["suma_cero", "clasico"],
+  "jugadores": ["J1", "J2"],
+  "estrategias": {
+    "J1": ["H", "T"],
+    "J2": ["H", "T"]
+  },
+  "pagos": [
+    [[1, -1], [-1, 1]],
+    [[-1, 1], [1, -1]]
+  ],
+  "resultado_esperado": "Único Nash mixto: (0.5, 0.5) para ambos; valor minimax 0."
+}

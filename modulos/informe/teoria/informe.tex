@@ -1,0 +1,29 @@
+\section{Generación de informes}
+
+\subsection{Contenido del informe}
+
+El informe puede incluir:
+\begin{itemize}
+  \item El juego analizado (matriz de pagos o árbol).
+  \item Los equilibrios calculados (Nash, SPE, PBE, ESS).
+  \item La teoría de los módulos (fórmulas en LaTeX).
+  \item Los ejercicios resueltos con su feedback.
+\end{itemize}
+
+\subsection{Formatos de exportación}
+
+\begin{enumerate}
+  \item \textbf{HTML}: informe interactivo con MathJax, listo para visualizar en navegador.
+  \item \textbf{LaTeX}: fuente compilable con pdflatex.
+  \item \textbf{PDF}: renderizado con pagedown o rmarkdown.
+\end{enumerate}
+
+\subsection{Arquitectura}
+
+El módulo de informe consume eventos del bus de comunicación:
+\begin{itemize}
+  \item \texttt{juego\_seleccionado}
+  \item \texttt{equilibrio\_calculado}
+  \item \texttt{ejercicio\_resuelto}
+  \item \texttt{teoria\_renderizada}
+\end{itemize}

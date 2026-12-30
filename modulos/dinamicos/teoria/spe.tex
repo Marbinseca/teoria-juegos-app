@@ -1,0 +1,23 @@
+\section{Equilibrio Perfecto en Subjuegos (SPE)}
+
+\subsection{Subjuego}
+
+Un \textbf{subjuego} de un juego en forma extensiva es un conjunto de nodos
+que forma un árbol completo y comienza en un nodo que no pertenece a ningún
+conjunto de información no trivial.
+
+\subsection{Definición de SPE}
+
+Un perfil de estrategias $\sigma^*$ es un \textbf{SPE} si induce un equilibrio
+de Nash en cada subjuego.
+
+\begin{theorem}[Selten, 1965]
+Todo juego finito en forma extensiva con información perfecta tiene un SPE,
+que se obtiene por inducción hacia atrás.
+\end{theorem}
+
+\subsection{Inducción hacia atrás}
+
+El algoritmo resuelve el árbol desde los nodos terminales hacia la raíz:
+en cada nodo de decisión, el jugador elige la acción que maximiza su pago
+dados los resultados ya resueltos de los subjuegos.

@@ -1,0 +1,16 @@
+{
+  "id": "negociacion",
+  "nombre": "Negociación de Rubinstein (2 períodos)",
+  "descripcion": "Dos jugadores negocian un reparto de un excedente. Si no hay acuerdo en el primer período, se descuenta el excedente y se negocia de nuevo.",
+  "tipo": "dinamico",
+  "tags": ["negociacion", "secuencial", "clasico"],
+  "raiz": "r",
+  "nodos": [
+    {"id": "r", "tipo": "decision", "jugador": 1, "acciones": ["aceptar", "rechazar"], "hijos": ["t1", "n2"]},
+    {"id": "t1", "tipo": "terminal", "pagos": [7, 3]},
+    {"id": "n2", "tipo": "decision", "jugador": 2, "acciones": ["aceptar", "rechazar"], "hijos": ["t2", "t3"]},
+    {"id": "t2", "tipo": "terminal", "pagos": [3.5, 3.5]},
+    {"id": "t3", "tipo": "terminal", "pagos": [0, 0]}
+  ],
+  "resultado_esperado": "SPE: J1 ofrece (7, 3) y J2 acepta en el primer período."
+}

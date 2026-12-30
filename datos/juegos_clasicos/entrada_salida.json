@@ -1,0 +1,16 @@
+{
+  "id": "entrada_salida",
+  "nombre": "Entrada-Salida",
+  "descripcion": "Un entrante decide si entra en un mercado monopolizado por un incumbente.",
+  "tipo": "dinamico",
+  "tags": ["secuencial", "clasico"],
+  "raiz": "r",
+  "nodos": [
+    {"id": "r", "tipo": "decision", "jugador": 2, "acciones": ["entrar", "no_entrar"], "hijos": ["n_pelear", "t_no"]},
+    {"id": "n_pelear", "tipo": "decision", "jugador": 1, "acciones": ["pelear", "acomodar"], "hijos": ["t_pelear", "t_acomodar"]},
+    {"id": "t_pelear", "tipo": "terminal", "pagos": [-1, -1]},
+    {"id": "t_acomodar", "tipo": "terminal", "pagos": [2, 1]},
+    {"id": "t_no", "tipo": "terminal", "pagos": [0, 5]}
+  ],
+  "resultado_esperado": "SPE: el entrante entra, el incumbente acomoda; pagos (2, 1)."
+}

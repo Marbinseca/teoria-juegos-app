@@ -1,0 +1,41 @@
+Package: teoriadejuegos
+Title: Teoría de Juegos Avanzada
+Version: 0.1.0
+Authors@R: 
+    person("Tu Nombre", "Apellido", email = "tu@email.com",
+           role = c("aut", "cre"))
+Description: Aplicación interactiva en R y Shiny para explorar, construir
+    y resolver problemas de teoría de juegos desde los fundamentos hasta
+    los refinamientos más avanzados: equilibrio de Nash, SPE, PBE,
+    Intuitive Criterion, D1/D2, Folk Theorem, dinámica de replicador y
+    proceso de Moran. Diseñada para investigación, docencia y análisis
+    económico, con módulos autocontenidos, biblioteca de juegos clásicos,
+    laboratorio de sensibilidad, ejercicios autocorregibles e informes
+    exportables a HTML, LaTeX y PDF.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+RoxygenNote: 7.3.2
+Depends:
+    R (>= 4.2.0)
+Imports:
+    shiny,
+    bslib,
+    yaml,
+    jsonlite,
+    plotly,
+    visNetwork,
+    rhandsontable,
+    deSolve,
+    nleqslv,
+    lpSolve,
+    geometry,
+    sass,
+    magrittr
+Suggests:
+    testthat (>= 3.0.0),
+    rsconnect,
+    rmarkdown,
+    pagedown,
+    knitr
+Config/testthat/edition: 3

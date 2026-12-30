@@ -1,0 +1,17 @@
+{
+  "id": "halcon_paloma",
+  "nombre": "Halcón-Paloma",
+  "descripcion": "Conflicto por un recurso con dos estrategias: Halcón (pelear) y Paloma (ceder).",
+  "tipo": "estatico",
+  "tags": ["evolutivo", "suma_no_cero", "clasico"],
+  "jugadores": ["J1", "J2"],
+  "estrategias": {
+    "J1": ["H", "P"],
+    "J2": ["H", "P"]
+  },
+  "pagos": [
+    [[-2, 4], [0, 1]],
+    [[-2, 0], [4, 1]]
+  ],
+  "resultado_esperado": "ESS mixta con probabilidad de Halcón p = 1/2."
+}

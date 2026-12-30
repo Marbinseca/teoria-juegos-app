@@ -1,0 +1,19 @@
+# Paquetes de R para ejecutar todos los módulos de la aplicación
+shiny
+bslib
+magrittr
+yaml
+jsonlite
+plotly
+geometry
+igraph
+ggplot2
+visNetwork
+rhandsontable
+deSolve
+nleqslv
+lpSolve
+rmarkdown
+
+# Paquete para ejecutar las pruebas
+testthat

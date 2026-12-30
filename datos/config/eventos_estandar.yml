@@ -1,0 +1,110 @@
+# Vocabulario de eventos estándar del bus
+# Los módulos publican y consumen estos eventos sin conocerse entre sí.
+# Un módulo nuevo puede añadir eventos nuevos aquí (aditivo, nunca modificatorio).
+
+version: "1.0"
+
+eventos:
+
+  # --- Selección de juego ---
+  juego_seleccionado:
+    descripcion: "Un juego ha sido seleccionado (desde biblioteca, laboratorio o constructor)"
+    payload:
+      tipo: string          # "estatico" | "dinamico" | "repetido" | "evolutivo"
+      juego: object         # Estructura del juego según esquema_datos
+      origen: string        # Módulo que lo publica
+    publicado_por: [biblioteca, laboratorio]
+    escuchado_por: [estaticos, dinamicos, repetidos, evolutivos, laboratorio, informe]
+
+  # --- Cálculo de equilibrio ---
+  equilibrio_calculado:
+    descripcion: "Se ha calculado un equilibrio para el juego actual"
+    payload:
+      juego_id: string
+      tipo_equilibrio: string   # "nash_puro" | "nash_mixto" | "spe" | "pbe" | "ess" | ...
+      equilibrio: object
+      es_unico: boolean
+    publicado_por: [estaticos, dinamicos, repetidos, evolutivos]
+    escuchado_por: [laboratorio, informe, ejercicios]
+
+  # --- Ejercicios ---
+  ejercicio_seleccionado:
+    descripcion: "Un ejercicio ha sido seleccionado para resolver"
+    payload:
+      ejercicio_id: string
+      modulo_origen: string
+      tipo: string
+    publicado_por: [ejercicios, biblioteca]
+    escuchado_por: [ejercicios]
+
+  ejercicio_resuelto:
+    descripcion: "El usuario ha enviado una respuesta a un ejercicio"
+    payload:
+      ejercicio_id: string
+      respuesta: object
+      correcto: boolean
+      feedback: string
+    publicado_por: [ejercicios]
+    escuchado_por: [informe, progreso]
+
+  # --- Parámetros globales ---
+  parametros_globales_cambiados:
+    descripcion: "Un parámetro global ha cambiado (ej. delta, tasa de mutación)"
+    payload:
+      parametro: string
+      valor_anterior: object
+      valor_nuevo: object
+    publicado_por: [config, laboratorio]
+    escuchado_por: [repetidos, evolutivos, laboratorio]
+
+  # --- Teoría ---
+  teoria_renderizada:
+    descripcion: "Una sección de teoría ha sido renderizada"
+    payload:
+      modulo: string
+      seccion: string
+      latex: string
+    publicado_por: [teoria, estaticos, dinamicos, repetidos, evolutivos]
+    escuchado_por: [informe]
+
+  # --- Informe ---
+  informe_solicitado:
+    descripcion: "El usuario ha solicitado generar un informe"
+    payload:
+      formato: string       # "pdf" | "html" | "docx"
+      secciones: list
+      incluir_codigo: boolean
+    publicado_por: [informe]
+    escuchado_por: [informe]
+
+  # --- Sistema ---
+  modulo_cargado:
+    descripcion: "Un módulo ha sido cargado correctamente"
+    payload:
+      modulo_id: string
+      version: string
+    publicado_por: [sistema]
+    escuchado_por: [config, logger]
+
+  modulo_error:
+    descripcion: "Un módulo ha fallado al cargar o ejecutar"
+    payload:
+      modulo_id: string
+      error: string
+    publicado_por: [sistema]
+    escuchado_por: [config, logger]
+
+  # --- Navegación ---
+  navegacion_cambiada:
+    descripcion: "El usuario ha cambiado de sección"
+    payload:
+      seccion_anterior: string
+      seccion_nueva: string
+    publicado_por: [sistema]
+    escuchado_por: [logger, progreso]
+
+# Convención de nombres:
+# - snake_case
+# - verbo en pasado o sustantivo de evento
+# - sin prefijos de módulo (el bus es global)
+# - documentar siempre payload, publicado_por y escuchado_por

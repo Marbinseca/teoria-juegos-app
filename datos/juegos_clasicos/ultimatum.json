@@ -1,0 +1,18 @@
+{
+  "id": "ultimatum",
+  "nombre": "Juego del Ultimátum",
+  "descripcion": "Un jugador propone un reparto; el otro acepta o rechaza.",
+  "tipo": "dinamico",
+  "tags": ["negociacion", "clasico"],
+  "raiz": "r",
+  "nodos": [
+    {"id": "r", "tipo": "decision", "jugador": 1, "acciones": ["justa", "injusta"], "hijos": ["n_justa", "n_injusta"]},
+    {"id": "n_justa", "tipo": "decision", "jugador": 2, "acciones": ["aceptar", "rechazar"], "hijos": ["t1", "t2"]},
+    {"id": "t1", "tipo": "terminal", "pagos": [5, 5]},
+    {"id": "t2", "tipo": "terminal", "pagos": [0, 0]},
+    {"id": "n_injusta", "tipo": "decision", "jugador": 2, "acciones": ["aceptar", "rechazar"], "hijos": ["t3", "t4"]},
+    {"id": "t3", "tipo": "terminal", "pagos": [9, 1]},
+    {"id": "t4", "tipo": "terminal", "pagos": [0, 0]}
+  ],
+  "resultado_esperado": "SPE: J1 ofrece lo injusto y J2 acepta."
+}

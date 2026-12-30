@@ -1,0 +1,15 @@
+{
+  "id": "dictador",
+  "nombre": "Juego del Dictador",
+  "descripcion": "Un jugador propone un reparto de una dotación; el receptor no tiene decisión y debe aceptar.",
+  "tipo": "dinamico",
+  "tags": ["negociacion", "clasico"],
+  "raiz": "r",
+  "nodos": [
+    {"id": "r", "tipo": "decision", "jugador": 1, "acciones": ["dar_mitad", "dar_poco", "no_dar"], "hijos": ["t1", "t2", "t3"]},
+    {"id": "t1", "tipo": "terminal", "pagos": [5, 5]},
+    {"id": "t2", "tipo": "terminal", "pagos": [8, 2]},
+    {"id": "t3", "tipo": "terminal", "pagos": [10, 0]}
+  ],
+  "resultado_esperado": "SPE: el dictador no da nada (10, 0) si solo maximiza su pago; la evidencia experimental muestra altruismo."
+}

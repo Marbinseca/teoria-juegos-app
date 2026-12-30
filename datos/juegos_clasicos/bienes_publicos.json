@@ -1,0 +1,17 @@
+{
+  "id": "bienes_publicos",
+  "nombre": "Bienes Públicos",
+  "descripcion": "Juego de contribución a un bien público con tres estrategias: cooperar (C), no cooperar (N), desertar (D).",
+  "tipo": "estatico",
+  "tags": ["cooperacion", "suma_no_cero"],
+  "jugadores": ["J1", "J2"],
+  "estrategias": {
+    "J1": ["C", "N", "D"],
+    "J2": ["C", "N", "D"]
+  },
+  "pagos": [
+    [[2, 1, 0], [1, 0.5, -1], [0, -1, -2]],
+    [[2, 1, 0], [1, 0.5, -1], [0, -1, -2]]
+  ],
+  "resultado_esperado": "Nash (N, N); cooperación sostenible con castigo."
+}

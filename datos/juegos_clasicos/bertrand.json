@@ -1,0 +1,18 @@
+{
+  "id": "bertrand",
+  "nombre": "Competencia de Bertrand",
+  "descripcion": "Dos empresas compiten en precios por un producto homogéneo. La empresa con el precio más bajo captura todo el mercado.",
+  "tipo": "estatico",
+  "tags": ["oligopolio", "suma_no_cero", "clasico"],
+  "jugadores": ["Empresa 1", "Empresa 2"],
+  "estrategias": {
+    "Empresa 1": ["Precio alto", "Precio medio", "Precio bajo"],
+    "Empresa 2": ["Precio alto", "Precio medio", "Precio bajo"]
+  },
+  "pagos": [
+    [[10, 10], [0, 15], [0, 12]],
+    [[15, 0], [7, 7], [0, 10]],
+    [[12, 0], [10, 0], [2, 2]]
+  ],
+  "resultado_esperado": "Único Nash puro: ambas empresas fijan el precio bajo (2, 2), equivalente al equilibrio competitivo."
+}

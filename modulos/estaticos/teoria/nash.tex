@@ -1,0 +1,37 @@
+\section{Equilibrio de Nash}
+
+\subsection{Definición}
+
+Un perfil de estrategias $\sigma^*$ es un equilibrio de Nash si para todo
+jugador $i$ y toda estrategia $\sigma_i \in \Delta(S_i)$:
+
+\[
+  u_i(\sigma_i^*, \sigma_{-i}^*) \geq u_i(\sigma_i, \sigma_{-i}^*).
+\]
+
+\subsection{Equilibrio en estrategias puras}
+
+Un perfil $s^* \in \prod_i S_i$ es un equilibrio de Nash puro si ningún
+jugador puede aumentar su pago desviándose unilateralmente.
+
+\subsection{Equilibrio en estrategias mixtas}
+
+Para un juego 2x2 con matriz de pagos $A$ para el jugador 1, la estrategia
+mixta de equilibrio $p$ del jugador 1 satisface:
+
+\[
+  p a_{11} + (1-p) a_{21} = p a_{12} + (1-p) a_{22}.
+\]
+
+Despejando:
+
+\[
+  p = \frac{a_{22} - a_{21}}{a_{11} - a_{12} - a_{21} + a_{22}}.
+\]
+
+\subsection{Teorema de Nash}
+
+\begin{theorem}[Nash, 1950]
+Todo juego finito en forma normal tiene al menos un equilibrio de Nash
+en estrategias mixtas.
+\end{theorem}

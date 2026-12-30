@@ -1,0 +1,29 @@
+\section{Equilibrio Perfecto Bayesiano (PBE)}
+
+\subsection{Juegos de señalización}
+
+Un juego de señalización tiene:
+\begin{itemize}
+  \item Un emisor con tipo privado $t \in T$, con distribución previa $p(t)$.
+  \item Un conjunto de mensajes $M$.
+  \item Un receptor que observa el mensaje y elige una acción $a \in A$.
+\end{itemize}
+
+\subsection{Definición de PBE}
+
+Un PBE es un par $(\sigma, \mu)$ donde $\sigma$ es un perfil de estrategias
+y $\mu$ es un sistema de creencias tal que:
+\begin{enumerate}
+  \item \textbf{Consistencia bayesiana}: en el camino de equilibrio, las
+        creencias se actualizan por la regla de Bayes.
+  \item \textbf{Optimalidad secuencial}: cada jugador elige una mejor respuesta
+        dadas sus creencias en cada conjunto de información.
+\end{enumerate}
+
+\subsection{Regla de Bayes}
+
+Para un mensaje $m$ con probabilidad positiva en equilibrio:
+\[
+  \mu(t \mid m) = \frac{p(t) \sigma(m \mid t)}
+                       {\sum_{t' \in T} p(t') \sigma(m \mid t')}.
+\]

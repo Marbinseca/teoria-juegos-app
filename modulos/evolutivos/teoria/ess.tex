@@ -1,0 +1,25 @@
+\section{Estabilidad Evolutiva (ESS)}
+
+\subsection{Definición}
+
+Una estrategia $s^*$ es \textbf{evolutivamente estable} (ESS) si:
+\begin{enumerate}
+  \item $u(s^*, s^*) \geq u(s, s^*)$ para toda estrategia $s$.
+  \item Si $u(s^*, s^*) = u(s, s^*)$, entonces $u(s^*, s) > u(s, s)$.
+\end{enumerate}
+
+\subsection{Interpretación}
+
+La condición 1 dice que $s^*$ es un equilibrio de Nash simétrico.
+La condición 2 dice que si una estrategia alternativa obtiene el mismo
+pago contra $s^*$, entonces $s^*$ debe vencerla cuando ambas se enfrentan.
+
+\subsection{ESS en Halcón-Paloma}
+
+Para el juego Halcón-Paloma con matriz:
+
+\[
+  A = \begin{pmatrix} -2 & 4 \\ 0 & 1 \end{pmatrix},
+\]
+
+la ESS es mixta con probabilidad de Halcón $p = 1/2$.

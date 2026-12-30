@@ -1,0 +1,31 @@
+\section{Dinámica de Replicador}
+
+\subsection{Ecuación de replicador}
+
+En una población con estrategias $i = 1, \dots, n$ y frecuencias $x_i$,
+la dinámica de replicador es:
+
+\[
+  \dot{x}_i = x_i \left( f_i(x) - \bar{f}(x) \right),
+\]
+
+donde $f_i(x) = (A x)_i$ es el fitness de la estrategia $i$ y
+$\bar{f}(x) = x^T A x$ es el fitness promedio.
+
+\subsection{Propiedades}
+
+\begin{itemize}
+  \item La suma de frecuencias se conserva: $\sum_i x_i = 1$.
+  \item Las estrategias con fitness superior al promedio crecen.
+  \item Los puntos fijos son los equilibrios de Nash del juego.
+\end{itemize}
+
+\subsection{Replicador con mutación}
+
+Con mutación uniforme a tasa $\mu$:
+
+\[
+  \dot{x}_i = x_i \left( f_i(x) - \bar{f}(x) \right) + \sum_j Q_{ji} x_j - x_i,
+\]
+
+donde $Q$ es la matriz de mutación.

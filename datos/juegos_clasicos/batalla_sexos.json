@@ -1,0 +1,17 @@
+{
+  "id": "batalla_sexos",
+  "nombre": "Batalla de Sexos",
+  "descripcion": "Dos jugadores quieren coordinar pero tienen preferencias opuestas.",
+  "tipo": "estatico",
+  "tags": ["coordinacion", "suma_no_cero", "clasico"],
+  "jugadores": ["J1", "J2"],
+  "estrategias": {
+    "J1": ["O", "B"],
+    "J2": ["O", "B"]
+  },
+  "pagos": [
+    [[2, 0], [0, 1]],
+    [[1, 0], [0, 2]]
+  ],
+  "resultado_esperado": "Dos Nash puros (O, O) y (B, B); un Nash mixto."
+}

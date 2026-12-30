@@ -1,0 +1,22 @@
+\section{Forma Extensiva}
+
+\subsection{Árbol de juego}
+
+Un juego en forma extensiva se representa por un árbol con:
+\begin{itemize}
+  \item Nodos de decisión: asignados a un jugador.
+  \item Nodos terminales: con pagos para cada jugador.
+  \item Aristas: acciones disponibles.
+  \item Conjuntos de información: agrupan nodos indistinguibles para un jugador.
+\end{itemize}
+
+\subsection{Estrategia en forma extensiva}
+
+Una estrategia especifica una acción para cada conjunto de información
+del jugador.
+
+\subsection{Inducción hacia atrás}
+
+El algoritmo de inducción hacia atrás resuelve el árbol desde los nodos
+terminales hacia la raíz, eligiendo en cada nodo la acción que maximiza
+el pago del jugador.

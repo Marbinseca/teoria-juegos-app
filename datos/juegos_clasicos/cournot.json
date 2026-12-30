@@ -1,0 +1,18 @@
+{
+  "id": "cournot",
+  "nombre": "Duopolio de Cournot",
+  "descripcion": "Dos empresas eligen cantidades simultáneamente. El precio de mercado depende de la cantidad total producida.",
+  "tipo": "estatico",
+  "tags": ["oligopolio", "suma_no_cero", "clasico"],
+  "jugadores": ["Empresa 1", "Empresa 2"],
+  "estrategias": {
+    "Empresa 1": ["Cantidad baja", "Cantidad media", "Cantidad alta"],
+    "Empresa 2": ["Cantidad baja", "Cantidad media", "Cantidad alta"]
+  },
+  "pagos": [
+    [[18, 18], [12, 24], [6, 18]],
+    [[24, 12], [16, 16], [8, 12]],
+    [[18, 6], [12, 8], [4, 4]]
+  ],
+  "resultado_esperado": "Nash puro en cantidades medias (16, 16); el equilibrio de Cournot se aproxima a la competencia perfecta cuando n crece."
+}

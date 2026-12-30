@@ -1,0 +1,16 @@
+{
+  "id": "centipede",
+  "nombre": "Centipede",
+  "descripcion": "Juego secuencial donde cada jugador puede continuar o terminar.",
+  "tipo": "dinamico",
+  "tags": ["secuencial", "clasico"],
+  "raiz": "r",
+  "nodos": [
+    {"id": "r", "tipo": "decision", "jugador": 1, "acciones": ["A", "B"], "hijos": ["t1", "n2"]},
+    {"id": "t1", "tipo": "terminal", "pagos": [1, 1]},
+    {"id": "n2", "tipo": "decision", "jugador": 2, "acciones": ["C", "D"], "hijos": ["t2", "t3"]},
+    {"id": "t2", "tipo": "terminal", "pagos": [2, 2]},
+    {"id": "t3", "tipo": "terminal", "pagos": [3, 0]}
+  ],
+  "resultado_esperado": "SPE: J1 elige B, J2 elige D; pagos (3, 0)."
+}

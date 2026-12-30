@@ -1,0 +1,55 @@
+# Configuración global de la app
+# Los módulos pueden leer estas claves; para añadir una clave nueva,
+# se añade aquí (aditivo, nunca modificatorio).
+
+version: "1.0"
+
+app:
+  nombre: "Teoría de Juegos Avanzada"
+  version: "0.1.0"
+  idioma: "es"
+  tema: "flatly"          # Tema bslib
+  modo_debug: false
+
+latex:
+  motor: "mathjax"
+  cdn: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  config:
+    inlineMath: [["\\(", "\\)"]]
+    displayMath: [["$$", "$$"]]
+    processEscapes: true
+    tags: "ams"
+
+juegos:
+  max_jugadores: 3
+  max_estrategias: 5
+  tolerancia_numerica: 1e-8
+  max_iteraciones: 1000
+
+repetidos:
+  delta_default: 0.9
+  horizonte_default: "infinito"
+  max_periodos: 100
+
+evolutivos:
+  poblacion_default: 100
+  max_generaciones: 1000
+  tasa_mutacion_default: 0.01
+  pasos_moran_default: 10000
+
+ejercicios:
+  tolerancia_respuesta: 1e-6
+  max_intentos: 3
+  mostrar_solucion_siempre: false
+  feedback_detallado: true
+
+informe:
+  formatos: ["pdf", "html", "docx"]
+  incluir_codigo_default: false
+  portada: true
+  indice: true
+
+logging:
+  nivel: "INFO"           # DEBUG | INFO | WARN | ERROR
+  archivo: "logs/app.log"
+  consola: true

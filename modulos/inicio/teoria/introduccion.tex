@@ -1,0 +1,64 @@
+\section{Introducción a la Teoría de Juegos}
+
+La teoría de juegos es el estudio de situaciones estratégicas en las que
+el resultado para cada agente depende de las acciones de todos los demás.
+Formalmente, un juego está definido por:
+
+\begin{itemize}
+  \item Un conjunto de jugadores $N = \{1, 2, \dots, n\}$.
+  \item Un conjunto de estrategias $S_i$ para cada jugador $i \in N$.
+  \item Una función de pagos $u_i : \prod_{j \in N} S_j \to \mathbb{R}$
+        para cada jugador $i \in N$.
+\end{itemize}
+
+\subsection{Conceptos fundamentales}
+
+Un \textbf{perfil de estrategias} es un vector $s = (s_1, \dots, s_n)$ con
+$s_i \in S_i$. Un perfil $s^*$ es un \textbf{equilibrio de Nash} si para todo
+jugador $i$ y toda estrategia $s_i \in S_i$:
+
+\[
+  u_i(s_i^*, s_{-i}^*) \geq u_i(s_i, s_{-i}^*).
+\]
+
+En estrategias mixtas, cada jugador elige una distribución de probabilidad
+$\sigma_i \in \Delta(S_i)$, y el equilibrio de Nash requiere:
+
+\[
+  u_i(\sigma_i^*, \sigma_{-i}^*) \geq u_i(\sigma_i, \sigma_{-i}^*)
+  \quad \forall \sigma_i \in \Delta(S_i).
+\]
+
+\subsection{Clasificación de juegos}
+
+\begin{enumerate}
+  \item \textbf{Estáticos}: todos los jugadores eligen simultáneamente.
+  \item \textbf{Dinámicos}: las acciones se suceden en el tiempo.
+  \item \textbf{Repetidos}: un juego base se juega múltiples veces.
+  \item \textbf{Evolutivos}: poblaciones de agentes con estrategias que evolucionan.
+\end{enumerate}
+
+\subsection{Refinamientos}
+
+El equilibrio de Nash puede no ser único ni estable. Los refinamientos
+seleccionan equilibrios con propiedades adicionales:
+
+\begin{itemize}
+  \item \textbf{SPE} (subgame perfect equilibrium): Nash en cada subjuego.
+  \item \textbf{PBE} (perfect Bayesian equilibrium): SPE con creencias consistentes.
+  \item \textbf{Intuitive Criterion} (Cho-Kreps): elimina desviaciones no creíbles.
+  \item \textbf{D1/D2}: refinamientos más fuertes basados en ratios de verosimilitud.
+\end{itemize}
+
+\subsection{Teoremas fundamentales}
+
+\begin{theorem}[Nash, 1950]
+Todo juego finito en forma normal tiene al menos un equilibrio de Nash
+en estrategias mixtas.
+\end{theorem}
+
+\begin{theorem}[Folk Theorem]
+En juegos repetidos infinitamente con factor de descuento $\delta$ cercano
+a 1, cualquier perfil de pagos factible que domine el pago de minmax puede
+sostenerse como equilibrio.
+\end{theorem}

@@ -1,0 +1,17 @@
+{
+  "id": "dilema_prisionero",
+  "nombre": "Dilema del Prisionero",
+  "descripcion": "Dos prisioneros deciden confesar o callar. El equilibrio (D, D) es Pareto-ineficiente.",
+  "tipo": "estatico",
+  "tags": ["cooperacion", "suma_no_cero", "clasico"],
+  "jugadores": ["J1", "J2"],
+  "estrategias": {
+    "J1": ["C", "D"],
+    "J2": ["C", "D"]
+  },
+  "pagos": [
+    [[3, 0], [5, 1]],
+    [[3, 5], [0, 1]]
+  ],
+  "resultado_esperado": "Único Nash puro (D, D); (C, C) es Pareto-superior."
+}

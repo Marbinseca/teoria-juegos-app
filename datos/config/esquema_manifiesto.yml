@@ -1,0 +1,87 @@
+# Esquema del manifiesto de módulo
+# Define los campos obligatorios y opcionales que todo manifiesto.R debe declarar.
+# El sistema valida cada manifiesto contra este esquema al arrancar.
+
+version: "1.0"
+
+campos_obligatorios:
+  - id
+  - nombre
+  - descripcion
+  - version
+  - tipo
+  - orden
+  - expone
+  - consume
+  - publica
+  - secciones_ui
+  - teoria
+  - ejercicios
+  - tests
+
+campos_opcionales:
+  - icono
+  - depende_de
+  - css
+  - js
+  - preambulo_latex
+  - activo
+  - autor
+  - licencia
+  - tags
+
+tipos_validos:
+  - seccion        # Módulo de navegación principal (ej. estaticos)
+  - herramienta    # Módulo utilitario (ej. laboratorio, ejercicios)
+  - recurso        # Módulo de contenido (ej. teoria, biblioteca)
+  - configuracion  # Módulo de configuración (ej. config)
+
+validaciones:
+  id:
+    tipo: string
+    patron: "^[a-z][a-z0-9_]*$"
+    descripcion: "Identificador único en minúsculas, sin espacios, solo letras, números y guion bajo"
+  nombre:
+    tipo: string
+    min_longitud: 1
+  descripcion:
+    tipo: string
+    min_longitud: 10
+  version:
+    tipo: string
+    patron: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+  tipo:
+    tipo: string
+    valores: [seccion, herramienta, recurso, configuracion]
+  orden:
+    tipo: integer
+    min: 0
+    max: 1000
+  expone:
+    tipo: list
+    elementos: string
+  consume:
+    tipo: list
+    elementos: string
+  publica:
+    tipo: list
+    elementos: string
+  secciones_ui:
+    tipo: list
+    elementos:
+      tipo: map
+      campos_obligatorios: [id, titulo]
+      campos_opcionales: [icono, orden]
+  teoria:
+    tipo: list
+    elementos: string
+    descripcion: "Rutas relativas a la carpeta del módulo"
+  ejercicios:
+    tipo: list
+    elementos: string
+  tests:
+    tipo: list
+    elementos: string
+  activo:
+    tipo: boolean
+    default: true

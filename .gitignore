@@ -1,0 +1,45 @@
+# --- R ------------------------------------------------------------------------
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+*.Rproj.user
+
+# --- Entornos y secretos ------------------------------------------------------
+.Renviron
+.Renviron.local
+.env
+
+# --- Dependencias locales -----------------------------------------------------
+renv/library/
+renv/staging/
+renv/local/
+
+# --- Logs y salidas temporales -----------------------------------------------
+logs/
+*.log
+informes/
+/*.tex
+*.aux
+*.out
+*.toc
+
+# --- Sistema ------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editores -----------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Python -------------------------------------------------------------------
+__pycache__/
+*.pyc
+
+# --- Despliegue temporal ------------------------------------------------------
+rsconnect/

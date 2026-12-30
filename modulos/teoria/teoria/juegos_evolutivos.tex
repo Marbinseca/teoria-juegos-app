@@ -1,0 +1,27 @@
+\section{Juegos Evolutivos}
+
+\subsection{Dinámica de replicador}
+
+La frecuencia $x_i$ de la estrategia $i$ evoluciona según:
+\[
+  \dot{x}_i = x_i \left( f_i(x) - \bar{f}(x) \right),
+\]
+donde $f_i(x)$ es el fitness de la estrategia $i$ y $\bar{f}(x)$ es el
+fitness promedio.
+
+\subsection{Estabilidad evolutiva (ESS)}
+
+Una estrategia $s^*$ es una ESS si:
+\begin{enumerate}
+  \item $u(s^*, s^*) \geq u(s, s^*)$ para todo $s$.
+  \item Si $u(s^*, s^*) = u(s, s^*)$, entonces $u(s^*, s) > u(s, s)$.
+\end{enumerate}
+
+\subsection{Proceso de Moran}
+
+En una población finita de tamaño $N$, el proceso de Moran modela
+nacimientos y muertes. La probabilidad de fijación de un mutante con
+ventaja relativa $r$ es:
+\[
+  \rho = \frac{1 - r^{-1}}{1 - r^{-N}}.
+\]
