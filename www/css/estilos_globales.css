@@ -219,3 +219,17 @@
     margin-bottom: 0.25rem;
   }
 }
+
+.selectize-dropdown {
+  z-index: 2000 !important;
+}
+
+.selectize-dropdown-content {
+  max-height: 60vh !important;
+  overflow-y: auto !important;
+}
+
+.selectize-dropdown .option {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}

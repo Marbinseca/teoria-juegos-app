@@ -45,8 +45,13 @@ ui <- function(id) {
         div(class = "card mb-3",
           div(class = "card-body",
             h5("Ejercicio seleccionado", class = "card-title"),
-            selectInput(ns("ejercicio_sel"), "Elegir ejercicio:",
-                        choices = character()),
+            selectizeInput(
+              ns("ejercicio_sel"),
+              "Elegir ejercicio:",
+              choices = character(),
+              width = "100%",
+              options = list(dropdownParent = "body")
+            ),
             uiOutput(ns("ejercicio_enunciado"))
           )
         ),
