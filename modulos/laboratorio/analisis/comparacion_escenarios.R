@@ -26,7 +26,7 @@ evaluar_escenario <- function(juego_base, escenario) {
   # Calcular equilibrios del juego base
   tryCatch({
     np <- nash_puro(juego_base)
-    nm <- nash_mixto(juego_base)
+    nm <- nash_mixto(juego_base, max_intentos = 20)
     resultado$n_nash_puro <- length(np)
     resultado$n_nash_mixto <- length(nm)
     resultado$nash_puro_principal <- if (length(np) > 0) np[[1]]$etiquetas else NULL

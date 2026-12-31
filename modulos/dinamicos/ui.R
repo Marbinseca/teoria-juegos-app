@@ -18,7 +18,7 @@ ui <- function(id) {
         icon = icon("pencil-square"),
 
         fluidRow(
-          column(4,
+          column(5,
             div(class = "card mb-3",
               div(class = "card-body",
                 h5("Plantillas de juegos dinámicos", class = "card-title"),
@@ -31,14 +31,15 @@ ui <- function(id) {
                     "Entrada-Salida" = "entrada_salida",
                     "Juego de coordinación dinámico" = "coordinacion_dinamica"
                   ),
-                  selected = "centipede"
+                  selected = "centipede",
+                  selectize = FALSE
                 ),
                 actionButton(ns("aplicar_plantilla"), "Aplicar plantilla",
                              class = "btn-primary w-100 mt-2")
               )
             )
           ),
-          column(8,
+          column(7,
             div(class = "card mb-3",
               div(class = "card-body",
                 h5("Árbol de juego actual", class = "card-title"),
@@ -102,12 +103,14 @@ ui <- function(id) {
               choices = c(
                 "Mercado laboral (Spence)" = "spence",
                 "Entrada-Salida con tipos" = "entrada_tipos"
-              )
+              ),
+              selectize = FALSE
             ),
             actionButton(ns("aplicar_senalizacion"), "Aplicar plantilla",
                          class = "btn-primary"),
             actionButton(ns("calcular_pbe"), "Calcular PBE",
-                         class = "btn-success")
+                         class = "btn-success"),
+            uiOutput(ns("estado_plantilla_pbe"))
           )
         ),
 

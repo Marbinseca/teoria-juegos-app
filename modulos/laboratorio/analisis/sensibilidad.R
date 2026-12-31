@@ -12,7 +12,8 @@
 #' @param valores numeric vector de valores a probar
 #' @return data.frame con resultados por valor
 sensibilidad_pago <- function(juego_base, indice_jugador, fila, col,
-                               valores = seq(-5, 10, by = 0.5)) {
+                               valores = seq(-5, 10, by = 0.5),
+                               max_intentos_mixtos = 20) {
   resultados <- data.frame(
     valor = valores,
     n_nash_puro = integer(length(valores)),
@@ -26,7 +27,7 @@ sensibilidad_pago <- function(juego_base, indice_jugador, fila, col,
     juego_mod$pagos[[indice_jugador]][fila, col] <- valores[k]
     tryCatch({
       np <- nash_puro(juego_mod)
-      nm <- nash_mixto(juego_mod)
+      nm <- nash_mixto(juego_mod, max_intentos = max_intentos_mixtos)
       dom <- eliminacion_iterativa_dominadas(juego_mod, "estricta")
       resultados$n_nash_puro[k] <- length(np)
       resultados$n_nash_mixto[k] <- length(nm)

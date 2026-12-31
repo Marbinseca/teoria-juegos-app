@@ -22,7 +22,7 @@ server <- function(id) {
       j <- juego_actual()
       if (is.null(j)) {
         return(div(class = "alert alert-info",
-          "No hay juego cargado. Carga uno desde Biblioteca o desde los módulos de teoría."))
+          "No hay juego cargado. Carga uno desde Biblioteca o aplica una plantilla en Estáticos; después vuelve al Laboratorio."))
       }
       tipo <- if (!is.null(j$tipo)) j$tipo else "desconocido"
       n_jug <- if (!is.null(j$jugadores)) length(j$jugadores) else NA
@@ -37,7 +37,10 @@ server <- function(id) {
     observeEvent(input$calcular_sensibilidad_pago, {
       j <- juego_actual()
       if (is.null(j)) {
-        showNotification("No hay juego cargado.", type = "warning")
+        showNotification(
+          "No hay juego cargado. Carga uno desde Biblioteca o aplica una plantilla en Estáticos.",
+          type = "warning"
+        )
         return()
       }
       if (!inherits(j, "JuegoEstatico")) {
@@ -45,9 +48,27 @@ server <- function(id) {
         return()
       }
 
+      parametros_pago <- c(input$pago_min, input$pago_max, input$pago_paso)
+      if (length(parametros_pago) != 3 || any(!is.finite(parametros_pago)) ||
+          input$pago_paso <= 0 || input$pago_max <= input$pago_min) {
+        showNotification("Revisa el rango y el paso del análisis de pago.", type = "error")
+        return()
+      }
+      n_valores <- floor((input$pago_max - input$pago_min) / input$pago_paso) + 1
+      if (n_valores > 41) {
+        showNotification(
+          "El análisis admite hasta 41 valores. Aumenta el paso o reduce el rango.",
+          type = "warning"
+        )
+        return()
+      }
+
       valores <- seq(input$pago_min, input$pago_max, by = input$pago_paso)
       res <- tryCatch(
-        sensibilidad_pago(j, input$pago_jugador, input$pago_fila, input$pago_col, valores),
+        sensibilidad_pago(
+          j, input$pago_jugador, input$pago_fila, input$pago_col, valores,
+          max_intentos_mixtos = 20
+        ),
         error = function(e) { showNotification(e$message, type = "error"); NULL }
       )
       if (is.null(res)) return()
@@ -79,7 +100,10 @@ server <- function(id) {
     observeEvent(input$calcular_sensibilidad_delta, {
       j <- juego_actual()
       if (is.null(j)) {
-        showNotification("No hay juego cargado.", type = "warning")
+        showNotification(
+          "No hay juego cargado. Carga uno desde Biblioteca o aplica una plantilla en Estáticos.",
+          type = "warning"
+        )
         return()
       }
       if (!inherits(j, "JuegoEstatico")) {
@@ -121,7 +145,10 @@ server <- function(id) {
     observeEvent(input$calcular_sensibilidad_mutacion, {
       j <- juego_actual()
       if (is.null(j)) {
-        showNotification("No hay juego cargado.", type = "warning")
+        showNotification(
+          "No hay juego cargado. Carga uno desde Biblioteca o aplica una plantilla en Estáticos.",
+          type = "warning"
+        )
         return()
       }
       if (!inherits(j, "JuegoEstatico")) {
@@ -175,7 +202,10 @@ server <- function(id) {
     observeEvent(input$comparar, {
       j <- juego_actual()
       if (is.null(j)) {
-        showNotification("No hay juego cargado.", type = "warning")
+        showNotification(
+          "No hay juego cargado. Carga uno desde Biblioteca o aplica una plantilla en Estáticos.",
+          type = "warning"
+        )
         return()
       }
       esc <- escenarios()

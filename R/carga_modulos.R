@@ -125,9 +125,9 @@ cargar_server_modulo <- function(manifiesto) {
   }
 }
 
-#' Cargar motores y generadores de un módulo
+#' Cargar motores, análisis y generadores de un módulo
 cargar_motores_modulo <- function(manifiesto) {
-  for (carpeta in c("motores", "motor", "generacion")) {
+  for (carpeta in c("motores", "motor", "generacion", "analisis")) {
     dir <- file.path(manifiesto$.ruta, carpeta)
     if (!dir.exists(dir)) next
     archivos <- list.files(dir, pattern = "\\.R$", full.names = TRUE)
@@ -135,7 +135,7 @@ cargar_motores_modulo <- function(manifiesto) {
       tryCatch({
         source(f, local = globalenv())
       }, error = function(e) {
-        log_error(sprintf("Error cargando motor %s: %s", f, e$message))
+        log_error(sprintf("Error cargando script de módulo %s: %s", f, e$message))
       })
     }
   }

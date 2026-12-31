@@ -22,6 +22,58 @@ ui <- function(id) {
       ),
 
       nav_panel(
+        title = "Cómo empezar",
+        icon = icon("question-circle"),
+        tagList(
+          p("Sigue estos recorridos para completar las tareas más comunes de la aplicación.",
+            class = "lead"),
+          fluidRow(
+            column(6,
+              div(class = "card h-100 mb-3",
+                div(class = "card-body",
+                  h4("Crear un juego y analizarlo"),
+                  tags$ol(
+                    tags$li("Abre Estáticos y entra en «Constructor / Matriz»."),
+                    tags$li("Elige una plantilla y pulsa «Aplicar plantilla»."),
+                    tags$li("Revisa o edita la matriz y pulsa «Calcular equilibrios» si quieres obtener Nash."),
+                    tags$li("Abre Laboratorio. Confirma que «Juego actual» muestra el juego cargado."),
+                    tags$li("En «Sensibilidad», elige el análisis y pulsa su botón de cálculo.")
+                  ),
+                  p("También puedes cargar un juego desde Biblioteca con el botón «Cargar juego» y luego abrir Laboratorio.")
+                )
+              )
+            ),
+            column(6,
+              div(class = "card h-100 mb-3",
+                div(class = "card-body",
+                  h4("Calcular un PBE de señalización"),
+                  tags$ol(
+                    tags$li("Abre Dinámicos y entra en «PBE / Señalización»."),
+                    tags$li("Elige una plantilla de señalización."),
+                    tags$li("Pulsa «Aplicar plantilla» y revisa la confirmación con los tipos, mensajes y acciones."),
+                    tags$li("Pulsa «Calcular PBE»; aplicar la plantilla y calcular el equilibrio son pasos separados."),
+                    tags$li("Consulta el resultado y las gráficas en la misma pestaña.")
+                  )
+                )
+              )
+            )
+          ),
+          div(class = "alert alert-warning",
+            h5("Si Laboratorio indica «No hay juego cargado»"),
+            p("Vuelve a Estáticos, aplica una plantilla, o carga un juego en Biblioteca. Después regresa a Laboratorio y verifica el recuadro «Juego actual».")
+          ),
+          div(class = "alert alert-secondary",
+            h5("Comparar escenarios en Laboratorio"),
+            tags$ol(
+              tags$li("En «Comparación», selecciona el tipo de escenario y pulsa «Generar escenarios»."),
+              tags$li("Asegúrate de tener cargado un juego estático."),
+              tags$li("Pulsa «Comparar escenarios» para ver la tabla y el gráfico.")
+            )
+          )
+        )
+      ),
+
+      nav_panel(
         title = "Mapa Conceptual",
         icon = icon("sitemap"),
         uiOutput(ns("panel_mapa"))

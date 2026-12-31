@@ -208,9 +208,32 @@ server <- function(id) {
     observeEvent(input$aplicar_senalizacion, {
       nombre <- input$plantilla_senalizacion
       constructor <- plantillas_senalizacion[[nombre]]
-      if (is.null(constructor)) return()
+      if (is.null(constructor)) {
+        showNotification("Plantilla de señalización no encontrada.", type = "error")
+        return()
+      }
       juego_senalizacion_actual(constructor())
       pbe_actual(NULL)
+      showNotification(
+        sprintf("Plantilla '%s' aplicada. Ahora puedes calcular el PBE.", nombre),
+        type = "message"
+      )
+    })
+
+    output$estado_plantilla_pbe <- renderUI({
+      juego <- juego_senalizacion_actual()
+      if (is.null(juego)) {
+        return(div(class = "alert alert-info mt-3",
+                   "Aplica una plantilla de señalización para configurar el juego."))
+      }
+      div(class = "alert alert-success mt-3",
+        strong("Plantilla aplicada. "),
+        sprintf("Tipos: %s. Mensajes: %s. Acciones del receptor: %s.",
+                paste(juego$tipos, collapse = ", "),
+                paste(juego$mensajes, collapse = ", "),
+                paste(juego$acciones_receptor, collapse = ", ")),
+        p(class = "mb-0 mt-2", "Pulsa “Calcular PBE” para obtener el equilibrio.")
+      )
     })
 
     observeEvent(input$calcular_pbe, {
@@ -382,7 +405,8 @@ server <- function(id) {
         selectInput(
           session$ns("ejercicio_din_id"),
           "Selecciona un ejercicio",
-          choices = listar_ejercicios_dinamicos()
+          choices = listar_ejercicios_dinamicos(),
+          selectize = FALSE
         ),
         uiOutput(session$ns("ejercicio_din_enunciado")),
         textInput(session$ns("respuesta_din_usuario"), "Tu respuesta:"),

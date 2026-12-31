@@ -25,7 +25,7 @@ ui <- function(id) {
         icon = icon("sliders"),
 
         fluidRow(
-          column(4,
+          column(5,
             div(class = "card mb-3",
               div(class = "card-body",
                 h5("Tipo de análisis", class = "card-title"),
@@ -37,12 +37,13 @@ ui <- function(id) {
                     "Sensibilidad de delta (repetidos)" = "delta",
                     "Sensibilidad de mutación (evolutivos)" = "mutacion"
                   ),
-                  selected = "pago"
+                  selected = "pago",
+                  selectize = FALSE
                 )
               )
             )
           ),
-          column(8,
+          column(7,
             conditionalPanel(
               condition = sprintf("input['%s'] == 'pago'", ns("tipo_analisis")),
               div(class = "card mb-3",
@@ -120,7 +121,8 @@ ui <- function(id) {
                     "Mutación (evolutivos)" = "mutacion",
                     "Pago (estáticos)" = "pago"
                   ),
-                  selected = "delta"
+                  selected = "delta",
+                  selectize = FALSE
                 ),
                 actionButton(ns("generar_escenarios"),
                              "Generar escenarios",

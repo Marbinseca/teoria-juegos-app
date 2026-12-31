@@ -15,7 +15,8 @@ manifiesto <- list(
 
   expone = c(
     "guia_bienvenida",
-    "mapa_conceptual"
+    "mapa_conceptual",
+    "guia_rapida"
   ),
 
   consume = c(
@@ -29,6 +30,7 @@ manifiesto <- list(
 
   secciones_ui = list(
   list(id = "bienvenida", titulo = "Bienvenida", icono = "hand-point-right"),
+  list(id = "guia_rapida", titulo = "Cómo empezar", icono = "question-circle"),
   list(id = "mapa", titulo = "Mapa Conceptual", icono = "sitemap"),
   list(id = "modulos_disponibles", titulo = "Módulos Disponibles", icono = "th"),
   list(id = "teoria_intro", titulo = "Introducción Teórica", icono = "book")
