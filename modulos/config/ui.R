@@ -8,7 +8,7 @@ ui <- function(id) {
                 uiOutput(ns("panel_config_global"))),
       nav_panel("Estado de Módulos", icon = icon("list-check"),
                 uiOutput(ns("panel_estado_modulos"))),
-      nav_panel("Historial de Eventos", icon = icon("clock-history"),
+      nav_panel("Historial de Eventos", icon = icon("history"),
                 uiOutput(ns("panel_historial_eventos")))
     )
   )

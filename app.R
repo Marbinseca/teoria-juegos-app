@@ -170,7 +170,7 @@ server <- function(input, output, session) {
       id <- modulo$id
 
       observeEvent(input[[paste0("abrir_", id)]], {
-        updateTabsetPanel(session, "nav_principal", selected = id)
+        bslib::nav_select("nav_principal", selected = id, session = session)
         session$sendCustomMessage("sidebar-active", id)
       }, ignoreInit = TRUE)
 
@@ -180,7 +180,11 @@ server <- function(input, output, session) {
       })
 
       server_fn <- cargar_server_modulo(modulo)
-      server_fn(id)
+      if ("modulos" %in% names(formals(server_fn))) {
+        server_fn(id, modulos = obtener_modulos_app())
+      } else {
+        server_fn(id)
+      }
     })
   }
 

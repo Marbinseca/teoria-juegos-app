@@ -32,7 +32,7 @@ manifiesto <- list(
   secciones_ui = list(
     list(id = "config_global", titulo = "Configuración Global", icono = "sliders"),
     list(id = "estado_modulos", titulo = "Estado de Módulos", icono = "list-check"),
-    list(id = "historial_eventos", titulo = "Historial de Eventos", icono = "clock-history")
+    list(id = "historial_eventos", titulo = "Historial de Eventos", icono = "history")
   ),
 
   teoria = character(),
