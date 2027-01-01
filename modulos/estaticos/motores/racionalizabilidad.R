@@ -10,10 +10,41 @@
 #' @param creencias matriz de creencias sobre estrategias de otros
 #' @return logical
 es_mejor_respuesta <- function(juego, jugador, estrategia, creencias = NULL) {
-  # Una estrategia es mejor respuesta si existe una creencia (distribución)
-  # sobre las estrategias de los otros tal que maximiza el pago esperado.
-  # Simplificación: verificar si no está estrictamente dominada.
-  # Para implementación completa, se requiere programación lineal.
+  # En juegos bilaterales, la existencia de una creencia mixta que hace a
+  # "estrategia" una mejor respuesta se verifica mediante un modelo lineal.
+  if (length(juego$jugadores) == 2) {
+    if (!requireNamespace("lpSolve", quietly = TRUE)) {
+      stop("Paquete 'lpSolve' requerido. Instala con install.packages('lpSolve')")
+    }
+    if (jugador == 1) {
+      A <- juego$pagos[[1]]
+      alternativas <- setdiff(seq_len(nrow(A)), estrategia)
+      if (length(alternativas) == 0) return(TRUE)
+      restricciones <- t(vapply(alternativas, function(a) {
+        A[estrategia, ] - A[a, ]
+      }, numeric(ncol(A))))
+      dimension <- ncol(A)
+    } else {
+      B <- juego$pagos[[2]]
+      alternativas <- setdiff(seq_len(ncol(B)), estrategia)
+      if (length(alternativas) == 0) return(TRUE)
+      restricciones <- t(vapply(alternativas, function(a) {
+        B[, estrategia] - B[, a]
+      }, numeric(nrow(B))))
+      dimension <- nrow(B)
+    }
+    restricciones <- rbind(restricciones, rep(1, dimension))
+    direcciones <- c(rep(">=", nrow(restricciones) - 1), "=")
+    lados <- c(rep(0, nrow(restricciones) - 1), 1)
+    solucion <- lpSolve::lp(
+      direction = "max",
+      objective.in = rep(0, dimension),
+      const.mat = restricciones,
+      const.dir = direcciones,
+      const.rhs = lados
+    )
+    return(solucion$status == 0)
+  }
 
   # Aproximación: verificar si es mejor respuesta a alguna estrategia pura
   # de los otros (condición necesaria, no suficiente)

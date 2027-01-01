@@ -46,3 +46,22 @@ test_that("Matching Pennies no tiene Nash puro", {
   res <- nash_puro(juego)
   expect_equal(length(res), 0)
 })
+
+test_that("Nash mixto general encuentra equilibrios de soporte parcial", {
+  A <- matrix(c(1, 1, 0,
+                0, 0, 1), nrow = 2, byrow = TRUE)
+  B <- matrix(c(1, 0, 0,
+                0, 1, 1), nrow = 2, byrow = TRUE)
+  juego <- nuevo_juego_estatico(
+    jugadores = c("J1", "J2"),
+    estrategias = list(J1 = c("A", "B"), J2 = c("X", "Y", "Z")),
+    pagos = list(A, B)
+  )
+
+  res <- nash_mixto_general(juego)
+  expect_true(length(res) >= 1)
+  expect_true(all(vapply(res, function(eq) {
+    abs(sum(eq$sigma_j1) - 1) < 1e-5 &&
+      abs(sum(eq$sigma_j2) - 1) < 1e-5
+  }, logical(1))))
+})

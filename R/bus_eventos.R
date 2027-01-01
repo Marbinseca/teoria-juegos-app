@@ -51,15 +51,18 @@ desuscribir <- function(evento, id_suscriptor) {
 publicar <- function(evento, payload = list(), modulo_id = NULL) {
   # Validar si hay vocabulario
   if (!is.null(.estado_bus$vocabulario)) {
-    tryCatch({
+    valido <- tryCatch({
       validar_evento(evento, .estado_bus$vocabulario)
       validar_payload(evento, payload, .estado_bus$vocabulario)
       if (!is.null(modulo_id)) {
         validar_permiso_publicar(modulo_id, evento, .estado_bus$vocabulario)
       }
+      TRUE
     }, error = function(e) {
       log_error(sprintf("Error validando evento '%s': %s", evento, e$message))
+      FALSE
     })
+    if (!isTRUE(valido)) return(invisible(FALSE))
   }
 
   # Guardar en historial

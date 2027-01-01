@@ -79,7 +79,12 @@ server <- function(id) {
 
       if (res) {
         publicar("informe_solicitado",
-                 list(formato = formato, ruta = ruta),
+                 list(
+                   formato = formato,
+                   ruta = ruta,
+                   secciones = secciones_seleccionadas(),
+                   incluir_codigo = isTRUE(obtener_clave("informe.incluir_codigo_default", FALSE))
+                 ),
                  modulo_id = "informe")
         output$res_exportacion <- renderUI({
           div(class = "alert alert-success",

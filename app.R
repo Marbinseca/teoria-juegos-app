@@ -31,7 +31,10 @@ manifiestos <- cargar_todos_los_modulos(
   esquema = obtener_esquema()
 )
 
-verificar_dependencias()
+dependencias_ok <- verificar_dependencias()
+if (!isTRUE(dependencias_ok)) {
+  log_warn("Se encontraron dependencias de módulos no satisfechas; consulte el registro")
+}
 
 for (m in manifiestos) {
   cargar_motores_modulo(m)

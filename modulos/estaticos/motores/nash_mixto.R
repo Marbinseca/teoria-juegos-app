@@ -69,51 +69,123 @@ nash_mixto_general <- function(juego, tolerancia = 1e-6, max_intentos = 100) {
     return(list(nash_mixto_2x2(juego)))
   }
 
-  # Para n x m: buscar equilibrios con soporte completo
-  # Usamos nleqslv para resolver el sistema de indiferencia
+  # Para n x m: enumerar todos los soportes posibles y resolver cada uno.
+  # Esta enumeración incluye equilibrios de soporte parcial y evita el sesgo
+  # que introduce asumir que todas las estrategias tienen probabilidad positiva.
   if (!requireNamespace("nleqslv", quietly = TRUE)) {
     stop("Paquete 'nleqslv' requerido. Instala con install.packages('nleqslv')")
   }
 
-  # Sistema: J1 indiferente entre todas sus estrategias en el soporte de J2
-  # J2 indiferente entre todas sus estrategias en el soporte de J1
-  # Incógnitas: p (n-1 libres), q (m-1 libres), v1, v2 (valores)
-  # Ecuaciones: A %*% q = v1 * 1_n, B^T %*% p = v2 * 1_m
-
-  # Función de residuos
-  residuos <- function(x) {
-    p <- c(x[1:(n-1)], 1 - sum(x[1:(n-1)]))
-    q <- c(x[n:(n+m-2)], 1 - sum(x[n:(n+m-2)]))
-    v1 <- x[n+m-1]
-    v2 <- x[n+m]
-
-    eq1 <- as.vector(A %*% q) - v1
-    eq2 <- as.vector(t(B) %*% p) - v2
-    c(eq1, eq2)
+  combinaciones_subconjunto <- function(tamano) {
+    indices <- seq_len(tamano)
+    out <- list()
+    for (k in seq_len(tamano)) {
+      out <- c(out, combn(indices, k, simplify = FALSE))
+    }
+    out
   }
 
-  # Múltiples puntos de partida
   equilibrios <- list()
-  for (intento in seq_len(max_intentos)) {
-    x0 <- runif(n + m, 0, 1)
-    x0 <- x0 / sum(x0)  # normalizar
-    tryCatch({
-      sol <- nleqslv::nleqslv(x0, residuos, control = list(maxit = 500))
-      if (sol$termcd %in% c(1, 2)) {
-        p <- c(sol$x[1:(n-1)], 1 - sum(sol$x[1:(n-1)]))
-        q <- c(sol$x[n:(n+m-2)], 1 - sum(sol$x[n:(n+m-2)]))
-        if (all(p >= -tolerancia) && all(q >= -tolerancia)) {
-          # Normalizar y verificar
-          p <- pmax(p, 0); p <- p / sum(p)
-          q <- pmax(q, 0); q <- q / sum(q)
-          equilibrios[[length(equilibrios) + 1]] <- list(
-            sigma_j1 = p,
-            sigma_j2 = q,
-            pagos_esperados = c(sum(p * (A %*% q)), sum(q * (t(B) %*% p)))
-          )
+  soportes_p <- combinaciones_subconjunto(n)
+  soportes_q <- combinaciones_subconjunto(m)
+
+  for (soporte_p in soportes_p) {
+    for (soporte_q in soportes_q) {
+      r <- length(soporte_p)
+      s <- length(soporte_q)
+      nvars <- (r - 1) + (s - 1)
+
+      if (nvars == 0) {
+        p_apoyo <- rep(0, n)
+        q_apoyo <- rep(0, m)
+        p_apoyo[soporte_p] <- 1
+        q_apoyo[soporte_q] <- 1
+        p <- p_apoyo
+        q <- q_apoyo
+      } else {
+        residuos <- function(x) {
+          p_apoyo <- rep(0, n)
+          q_apoyo <- rep(0, m)
+          if (r > 1) {
+            p_libres <- x[seq_len(r - 1)]
+            p_apoyo[soporte_p] <- c(p_libres, 1 - sum(p_libres))
+          } else {
+            p_apoyo[soporte_p] <- 1
+          }
+          offset <- r - 1
+          if (s > 1) {
+            q_libres <- x[offset + seq_len(s - 1)]
+            q_apoyo[soporte_q] <- c(q_libres, 1 - sum(q_libres))
+          } else {
+            q_apoyo[soporte_q] <- 1
+          }
+          eq <- numeric(nvars)
+          idx <- 1
+          if (r > 1) {
+            v_j1 <- sum(A[soporte_p[1], soporte_q] * q_apoyo[soporte_q])
+            for (i in soporte_p[-1]) {
+              eq[idx] <- sum(A[i, soporte_q] * q_apoyo[soporte_q]) - v_j1
+              idx <- idx + 1
+            }
+          }
+          if (s > 1) {
+            v_j2 <- sum(p_apoyo[soporte_p] * B[soporte_p, soporte_q[1]])
+            for (j in soporte_q[-1]) {
+              eq[idx] <- sum(p_apoyo[soporte_p] * B[soporte_p, j]) - v_j2
+              idx <- idx + 1
+            }
+          }
+          eq
+        }
+
+        x0 <- rep(1 / max(2, nvars + 1), nvars)
+        sol <- tryCatch(
+          nleqslv::nleqslv(x0, residuos, control = list(maxit = 500)),
+          error = function(e) NULL
+        )
+        if (is.null(sol) || !sol$termcd %in% c(1, 2)) next
+
+        p <- rep(0, n)
+        q <- rep(0, m)
+        if (r > 1) {
+          p_libres <- sol$x[seq_len(r - 1)]
+          p[soporte_p] <- c(p_libres, 1 - sum(p_libres))
+        } else {
+          p[soporte_p] <- 1
+        }
+        offset <- r - 1
+        if (s > 1) {
+          q_libres <- sol$x[offset + seq_len(s - 1)]
+          q[soporte_q] <- c(q_libres, 1 - sum(q_libres))
+        } else {
+          q[soporte_q] <- 1
         }
       }
-    }, error = function(e) NULL)
+
+      if (any(p < -tolerancia) || any(q < -tolerancia)) next
+      p[p < 0 & p >= -tolerancia] <- 0
+      q[q < 0 & q >= -tolerancia] <- 0
+      if (abs(sum(p) - 1) > tolerancia || abs(sum(q) - 1) > tolerancia) next
+      p <- p / sum(p)
+      q <- q / sum(q)
+
+      pagos_j1 <- as.vector(A %*% q)
+      pagos_j2 <- as.vector(t(B) %*% p)
+      pago_mejor_j1 <- max(pagos_j1)
+      pago_mejor_j2 <- max(pagos_j2)
+      pago_p <- sum(p * pagos_j1)
+      pago_q <- sum(pagos_j2 * q)
+      if (pago_mejor_j1 - pago_p <= tolerancia &&
+          pago_mejor_j2 - pago_q <= tolerancia) {
+        equilibrios[[length(equilibrios) + 1]] <- list(
+          sigma_j1 = p,
+          sigma_j2 = q,
+          pagos_esperados = c(pago_p, pago_q),
+          soporte_j1 = which(p > tolerancia),
+          soporte_j2 = which(q > tolerancia)
+        )
+      }
+    }
   }
 
   # Eliminar duplicados

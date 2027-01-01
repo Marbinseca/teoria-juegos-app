@@ -1,6 +1,4 @@
 test_that("cargar_motores_modulo carga scripts de analisis", {
-  source("R/carga_modulos.R")
-
   ruta <- tempfile("modulo_analisis_")
   dir.create(file.path(ruta, "analisis"), recursive = TRUE)
   writeLines("prueba_carga_analisis <- TRUE",
