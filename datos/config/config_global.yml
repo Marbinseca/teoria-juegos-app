@@ -44,7 +44,7 @@ ejercicios:
   feedback_detallado: true
 
 informe:
-  formatos: ["pdf", "html", "docx"]
+  formatos: ["pdf", "html", "latex"]
   incluir_codigo_default: false
   portada: true
   indice: true

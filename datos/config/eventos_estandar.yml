@@ -13,7 +13,7 @@ eventos:
       tipo: string          # "estatico" | "dinamico" | "repetido" | "evolutivo"
       juego: object         # Estructura del juego según esquema_datos
       origen: string        # Módulo que lo publica
-    publicado_por: [biblioteca, laboratorio]
+    publicado_por: [biblioteca, laboratorio, estaticos]
     escuchado_por: [estaticos, dinamicos, repetidos, evolutivos, laboratorio, informe]
 
   # --- Cálculo de equilibrio ---

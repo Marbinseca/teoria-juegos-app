@@ -2,8 +2,7 @@ Package: teoriadejuegos
 Title: Teoría de Juegos Avanzada
 Version: 0.1.0
 Authors@R: 
-    person("Tu Nombre", "Apellido", email = "tu@email.com",
-           role = c("aut", "cre"))
+    person("Marbinseca", role = c("aut", "cre"))
 Description: Aplicación interactiva en R y Shiny para explorar, construir
     y resolver problemas de teoría de juegos desde los fundamentos hasta
     los refinamientos más avanzados: equilibrio de Nash, SPE, PBE,

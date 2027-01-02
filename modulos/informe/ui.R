@@ -59,7 +59,10 @@ ui <- function(id) {
           div(class = "card-body",
             h5("Formato de exportación", class = "card-title"),
             selectInput(ns("formato"), "Formato:",
-                        choices = c("HTML" = "html", "LaTeX" = "latex", "PDF" = "pdf")),
+                        choices = setNames(
+                          obtener_clave("informe.formatos", c("html", "latex", "pdf")),
+                          toupper(obtener_clave("informe.formatos", c("html", "latex", "pdf")))
+                        )),
             textInput(ns("nombre_archivo"), "Nombre del archivo:",
                       value = "informe_teoria_juegos"),
             actionButton(ns("exportar"), "Exportar",

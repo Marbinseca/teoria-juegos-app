@@ -58,15 +58,17 @@ modulo_registrado <- function(id) {
 #' Verificar dependencias entre módulos
 verificar_dependencias <- function() {
   mods <- .estado_registro$modulos
+  dependencias_ok <- TRUE
   for (id in names(mods)) {
     deps <- mods[[id]]$depende_de
     if (length(deps) > 0) {
       faltantes <- setdiff(deps, names(mods))
       if (length(faltantes) > 0) {
+        dependencias_ok <- FALSE
         log_error(sprintf("Módulo '%s' depende de módulos no registrados: %s",
                           id, paste(faltantes, collapse = ", ")))
       }
     }
   }
-  invisible(TRUE)
+  invisible(dependencias_ok)
 }

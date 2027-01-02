@@ -8,7 +8,15 @@
 
 #' Ruta base del catálogo
 ruta_catalogo <- function() {
-  file.path("datos", "juegos_clasicos")
+  candidatos <- c(
+    file.path("datos", "juegos_clasicos"),
+    file.path("..", "datos", "juegos_clasicos"),
+    file.path("..", "..", "datos", "juegos_clasicos")
+  )
+  for (dir in candidatos) {
+    if (dir.exists(dir)) return(dir)
+  }
+  candidatos[[1]]
 }
 
 #' Listar archivos JSON del catálogo
@@ -86,7 +94,13 @@ construir_juego_desde_catalogo <- function(juego_catalogo) {
         nuevo_nodo_terminal(n$id, unlist(n$pagos))
       }
     })
-    nuevo_juego_dinamico_completo(nodos, raiz = juego_catalogo$raiz)
+    nuevo_juego_dinamico_completo(
+      nodos,
+      raiz = juego_catalogo$raiz,
+      conjuntos_informacion = juego_catalogo$conjuntos_informacion %||% list(),
+      creencias = juego_catalogo$creencias %||% list(),
+      metadatos = juego_catalogo$metadatos %||% list()
+    )
   } else {
     stop(sprintf("Tipo de juego no soportado en catálogo: %s", tipo))
   }

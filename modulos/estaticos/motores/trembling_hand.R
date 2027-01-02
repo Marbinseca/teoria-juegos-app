@@ -9,38 +9,25 @@
 #' @param epsilon numeric (probabilidad de temblor)
 #' @return logical
 es_trembling_hand <- function(juego, perfil, epsilon = 1e-6) {
-  # Un perfil puro es THPE si es límite de equilibrios totalmente mixtos
-  # cuando las probabilidades de error tienden a 0.
-  # Aproximación: verificar que el perfil es Nash y que es robusto a
-  # perturbaciones pequeñas.
-
   if (!es_nash_puro(juego, perfil)) return(FALSE)
+  if (length(juego$jugadores) != 2) return(FALSE)
 
-  # Para cada jugador, verificar que la estrategia del perfil es mejor respuesta
-  # a una creencia totalmente mixta con masa epsilon en estrategias alternativas
+  # Construir perturbaciones independientes para el oponente:
+  # asignar 1-(k-1)epsilon a la estrategia del perfil y epsilon a cada alternativa.
   n_jugadores <- length(juego$jugadores)
-
   for (j in seq_len(n_jugadores)) {
+    oponente <- if (j == 1) 2 else 1
     n_est <- length(juego$estrategias[[juego$jugadores[j]]])
-    # Creencia: epsilon en cada alternativa, 1 - (n_est-1)*epsilon en perfil
-    creencia <- rep(epsilon, n_est)
-    creencia[perfil[j]] <- 1 - (n_est - 1) * epsilon
+    n_oponente <- length(juego$estrategias[[juego$jugadores[oponente]]])
+    creencia <- rep(epsilon, n_oponente)
+    creencia[perfil[oponente]] <- 1 - (n_oponente - 1) * epsilon
+    if (creencia[perfil[oponente]] < 0) return(FALSE)
 
-    # Pago esperado de cada estrategia del jugador j dado creencia
-    pagos_esperados <- numeric(n_est)
-    for (e in seq_len(n_est)) {
-      # Calcular pago esperado de e contra creencia de los otros
-      # (simplificación: asumir independencia)
-      pago <- 0
-      for (k in seq_len(n_est)) {
-        perfil_k <- perfil
-        perfil_k[j] <- e
-        pago <- pago + creencia[k] * obtener_pago(juego, perfil_k, j)
-      }
-      pagos_esperados[e] <- pago
+    pagos_esperados <- if (j == 1) {
+      as.vector(juego$pagos[[1]] %*% creencia)
+    } else {
+      as.vector(creencia %*% juego$pagos[[2]])
     }
-
-    # La estrategia del perfil debe ser la mejor respuesta
     if (pagos_esperados[perfil[j]] < max(pagos_esperados) - 1e-10) {
       return(FALSE)
     }
